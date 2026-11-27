@@ -1,0 +1,94 @@
+<Window x:Class="WpfImportXml.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Víkendové prodeje automobilů" Height="700" Width="1050"
+        MinHeight="560" MinWidth="800" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="DataGrid">
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="IsReadOnly" Value="True"/>
+            <Setter Property="HeadersVisibility" Value="Column"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="AlternationCount" Value="2"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CanUserResizeRows" Value="False"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,9"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#DDE3EA"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Padding="24,20" BorderBrush="#E1E6ED" BorderThickness="0,0,0,1">
+            <DockPanel LastChildFill="True">
+                <Button DockPanel.Dock="Right" Content="Otevřít soubor XML…" Click="OpenFile_Click"
+                        Padding="18,10" Margin="16,0,0,0" FontWeight="SemiBold"
+                        Background="#2457C5" Foreground="White" BorderThickness="0" Cursor="Hand">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                  Margin="{TemplateBinding Padding}"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+                <StackPanel>
+                    <TextBlock Text="Víkendové prodeje automobilů" FontSize="24" Foreground="#172B4D"/>
+                    <TextBlock x:Name="FilePathText" Text="Vyberte soubor XML s prodeji automobilů." Margin="0,6,0,0"
+                               Foreground="#667085" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,24,28">
+                <TextBlock Text="Víkendové součty podle modelu" FontSize="22" Foreground="#172B4D" Margin="0,24,0,4"/>
+                <TextBlock Text="Započítávají se pouze prodeje uskutečněné v sobotu nebo v neděli. DPH se vypočítává pro každý prodej zvlášť a poté se částky sečtou."
+                           Margin="0,0,0,12" Foreground="#667085"/>
+                <Border CornerRadius="6" Padding="1" BorderBrush="#E1E6ED" BorderThickness="1">
+                    <DataGrid x:Name="TotalsGrid" ItemsSource="{Binding SoucetProdejnichCen}" MinHeight="120" MaxHeight="260"
+                              Language="cs-CZ">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Model automobilu" Binding="{Binding Model}" Width="2*"/>
+                            <DataGridTextColumn Header="Celková cena bez DPH"
+                                                Binding="{Binding SoucetBezDPH, StringFormat={}{0:N2}, ConverterCulture=cs-CZ}"
+                                                Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                        <Setter Property="TextAlignment" Value="Right"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                            <DataGridTextColumn Header="Celková cena včetně DPH"
+                                                Binding="{Binding SoucetVcetneDPH, StringFormat={}{0:N2}, ConverterCulture=cs-CZ}"
+                                                Width="*">
+                                <DataGridTextColumn.ElementStyle>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                        <Setter Property="TextAlignment" Value="Right"/>
+                                    </Style>
+                                </DataGridTextColumn.ElementStyle>
+                            </DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+                <TextBlock x:Name="StatusText" Margin="0,12,0,0" Foreground="#667085"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
