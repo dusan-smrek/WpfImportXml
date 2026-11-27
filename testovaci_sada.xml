@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ProdaneVozy>
+  <automobil>
+    <model>Škoda Oktávia</model>
+    <datumProdeje>2010-12-02</datumProdeje>
+    <prodejniCena>500000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Felicia</model>
+    <datumProdeje>2000-12-03</datumProdeje>
+    <prodejniCena>210000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Fabia</model>
+    <datumProdeje>2010-12-04</datumProdeje>
+    <prodejniCena>350000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Oktávia</model>
+    <datumProdeje>2010-12-04</datumProdeje>
+    <prodejniCena>500000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Oktávia</model>
+    <datumProdeje>2010-12-05</datumProdeje>
+    <prodejniCena>500000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Fabia</model>
+    <datumProdeje>2010-12-05</datumProdeje>
+    <prodejniCena>350000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Fabia</model>
+    <datumProdeje>2010-12-06</datumProdeje>
+    <prodejniCena>350000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Forman</model>
+    <datumProdeje>2000-12-04</datumProdeje>
+    <prodejniCena>100000</prodejniCena>
+    <dph>19</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Favorit</model>
+    <datumProdeje>2000-12-05</datumProdeje>
+    <prodejniCena>80000</prodejniCena>
+    <dph>19</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Forman</model>
+    <datumProdeje>2000-12-06</datumProdeje>
+    <prodejniCena>100000</prodejniCena>
+    <dph>19</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Felicia</model>
+    <datumProdeje>2000-12-03</datumProdeje>
+    <prodejniCena>210000</prodejniCena>
+    <dph>19</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Felicia</model>
+    <datumProdeje>2000-12-02</datumProdeje>
+    <prodejniCena>210000</prodejniCena>
+    <dph>19</dph>
+  </automobil>
+  <automobil>
+    <model>Škoda Oktávia</model>
+    <datumProdeje>2010-12-07</datumProdeje>
+    <prodejniCena>500000</prodejniCena>
+    <dph>20</dph>
+  </automobil>
+</ProdaneVozy>
