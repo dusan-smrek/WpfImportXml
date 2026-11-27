@@ -9,9 +9,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Content Include="Data\testovaci_sada.xml">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-        </Content>
+      <None Update="testovaci_sada.xml">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
     </ItemGroup>
 
 </Project>
